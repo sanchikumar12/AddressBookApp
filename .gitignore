@@ -1,0 +1,15 @@
+# Ignore everything
+*
+
+# Allow src folder
+!src/
+!src/**
+
+# Allow README
+!README.md
+
+# Allow pom.xml
+!pom.xml
+
+# Allow gitignore itself
+!.gitignore
