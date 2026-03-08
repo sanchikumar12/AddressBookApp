@@ -185,4 +185,45 @@ public class AffressBookRepository {
         }
         return count;
     }
+    
+    public int countContactsByCity(String city) {
+        int count = 0;
+        try {
+            Connection connection = DBConnection.getConnection();
+            String query = "SELECT count_contacts_by_city(?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, city);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                count = rs.getInt(1);
+            }
+
+            connection.close();
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+        return count;
+    }
+    
+    public int countContactsByState(String state) {
+        int count = 0;
+        try {
+            Connection connection = DBConnection.getConnection();
+            String query = "SELECT count_contacts_by_state(?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, state);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                count = rs.getInt(1);
+            }
+            connection.close();
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+        return count;
+    }
 }
