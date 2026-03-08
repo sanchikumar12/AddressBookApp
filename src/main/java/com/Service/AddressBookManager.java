@@ -1,68 +1,84 @@
 package com.Service;
 
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
+
 import java.util.*;
-import java.util.stream.*;
+
+import com.model.Contact;
 
 public class AddressBookManager {
-	   Map<String, AddressBook> addressBooks = new HashMap<>();
-	    Scanner sc = new Scanner(System.in);
+    Map<String, AddressBook> addressBooks = new HashMap<>();
+    Map<String, List<Contact>> cityPersonMap = new HashMap<>();
+    Map<String, List<Contact>> statePersonMap = new HashMap<>();
+    Scanner sc = new Scanner(System.in);
 
-	    public void createAddressBook() {
-	        System.out.println("Enter Address Book Name:");
-	        String name = sc.nextLine();
+    public void createAddressBook() {
+        System.out.println("Enter Address Book Name:");
+        String name = sc.nextLine();
 
-	        if (addressBooks.containsKey(name)) {
-	            System.out.println("Address Book already exists");
-	            return;
-	        }
+        if (addressBooks.containsKey(name)) {
+            System.out.println("Address Book already exists");
+            return;
+        }
 
-	        addressBooks.put(name, new AddressBook());
+        addressBooks.put(name, new AddressBook());
 
-	        System.out.println("Address Book created successfully!");
-	    }
+        System.out.println("Address Book created successfully!");
+    }
 
-	    public AddressBook getAddressBook() {
-	        System.out.println("Enter Address Book Name:");
-	        String name = sc.nextLine();
+    public AddressBook getAddressBook() {
+        System.out.println("Enter Address Book Name:");
+        String name = sc.nextLine();
 
-	        if (!addressBooks.containsKey(name)) {
-	            System.out.println("Address Book not found.");
-	            return null;
-	        }
+        if (!addressBooks.containsKey(name)) {
+            System.out.println("Address Book not found.");
+            return null;
+        }
 
-	        return addressBooks.get(name);
-	    }
+        return addressBooks.get(name);
+    }
 
-	    public void searchByCity() {
-	        System.out.println("Enter City:");
-	        String city = sc.nextLine();
+    public void searchByCity() {
+        System.out.println("Enter City:");
+        String city = sc.nextLine();
 
-	        addressBooks.values()
-	                .stream()
-	                .flatMap(book -> book.getContacts().stream())
-	                .filter(contact -> contact.getCity().equalsIgnoreCase(city))
-	                .forEach(System.out::println);
-	    }
+        if(!cityPersonMap.containsKey(city) || cityPersonMap.get(city).size() == 0) {
+            System.out.println("No contact");
+            return;
+        }
 
-	    public void searchByState() {
+        cityPersonMap
+                .get(city)
+                .stream()
+                .forEach(System.out::println);
+    }
 
-	        System.out.println("Enter State:");
-	        String state = sc.nextLine();
+    public void searchByState() {
+        System.out.println("Enter State:");
+        String state = sc.nextLine();
 
-	        addressBooks.values()
-	                .stream()
-	                .flatMap(book -> book.getContacts().stream())
-	                .filter(contact -> contact.getState().equalsIgnoreCase(state))
-	                .forEach(System.out::println);
-	    }
+        if(!statePersonMap.containsKey(state) || statePersonMap.get(state).size() == 0) {
+            System.out.println("No contact");
+            return;
+        }
 
-	    public void displayAddressBooks() {
-	        for(String addressBook : addressBooks.keySet()) {
-	            System.out.println(addressBook);
-	        }
-	    }
+        statePersonMap
+                .get(state)
+                .stream()
+                .forEach(System.out::println);
+    }
+
+    public void displayAddressBooks() {
+        for(String addressBook : addressBooks.keySet()) {
+            System.out.println(addressBook);
+        }
+    }
+
+    public void addToCityAndStateMap(Contact contact) {
+        if(!cityPersonMap.containsKey(contact.getCity())) cityPersonMap.put(contact.getCity(), new ArrayList<>());
+        cityPersonMap.get(contact.getCity()).add(contact);
+
+        if(!statePersonMap.containsKey(contact.getState())) statePersonMap.put(contact.getState(), new ArrayList<>());
+        statePersonMap.get(contact.getState()).add(contact);
+    }
 }
