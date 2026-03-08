@@ -1,14 +1,22 @@
 package com.model;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Contact {
-	  String firstName;
-	    String lastName;
-	    String address;
-	    String city;
-	    String state;
-	    String zip;
-	    String phoneNumber;
-	    String email;
+	private String firstName;
+    private String lastName;
+    private String address;
+    private String city;
+    private String state;
+    private String zip;
+    private String phoneNumber;
+    private String email;
 
 }
