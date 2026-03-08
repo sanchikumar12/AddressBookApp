@@ -2,10 +2,13 @@ package com.example.demo;
 
 
 
+import java.util.Scanner;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.Service.AddressBook;
+import com.Service.AddressBookManager;
 import com.model.Contact;
 
 @SpringBootApplication
@@ -14,16 +17,114 @@ public class AddressBookAppApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(AddressBookAppApplication.class, args);
 		
-		System.out.println("Welcome to Address Book System");
-		
-	
-		
-		AddressBook addressBook = new AddressBook();
-		Contact c =new Contact();
-		
-		
-		addressBook.addContact();
-	
+		SpringApplication.run(AddressBookAppApplication.class, args);
+		System.out.println("Welcome to Address Book Program");
+		Scanner sc = new Scanner(System.in);
+		AddressBookManager manager = new AddressBookManager();
+
+		while (true) {
+			System.out.println("1 Create Address Book");
+			System.out.println("2 Use Address Book");
+			System.out.println("3 Show Address Book");
+			System.out.println("4 Search Person by City");
+			System.out.println("5 Search Person by State");
+			System.out.println("6 Contact count by city");
+			System.out.println("7 Contact count by state");
+			System.out.println("8 Exit");
+
+			int choice = sc.nextInt();
+			sc.nextLine();
+
+			if (choice == 1) {
+				manager.createAddressBook();
+			}
+
+			else if (choice == 2) {
+				AddressBook book = manager.getAddressBook();
+				if (book == null) continue;
+
+				while (true) {
+					System.out.println("1 Add Contact");
+					System.out.println("2 Edit Contact");
+					System.out.println("3 Delete Contact");
+					System.out.println("4 Display Contacts");
+					System.out.println("5 Sort Contacts By Name");
+					System.out.println("6 Sort By City");
+					System.out.println("7 Sort By state");
+					System.out.println("8 Sort By zip");
+					System.out.println("9 Write Contacts To File");
+					System.out.println("10 Read Contacts From File");
+					System.out.println("11 Exit");
+
+					int option = sc.nextInt();
+					sc.nextLine();
+
+					if (option == 1) {
+						Contact contact = book.addContact();
+						manager.addToCityAndStateMap(contact);
+					}
+
+					else if (option == 2) {
+						book.editContact();
+						manager.rebuildCityAndStateMaps();
+					}
+
+					else if (option == 3) {
+						Contact removed = book.deleteContact();
+						manager.removeFromCityAndStateMap(removed);
+					}
+
+					else if (option == 4) {
+						book.displayContacts();
+					}
+
+					else if(option == 5) {
+						book.sortContactsByName();
+						book.displayContacts();
+					}
+
+					else if(option == 6) {
+						book.sortByCity();
+						book.displayContacts();
+					}
+
+					else if(option == 7) {
+						book.sortByState();
+						book.displayContacts();
+					}
+
+					else if(option == 8) {
+						book.sortByZip();
+						book.displayContacts();
+					}
+					
+					else if (option == 9) {
+					    book.writeToFile();
+					}
+
+					else if (option == 10) {
+					    book.readFromFile();
+					}else if (option == 11) {
+					    book.writeToCSV();
+					}
+
+					else if (option == 12) {
+					    book.readFromCSV();
+					}
+
+					else if (option == 11) {
+						break;
+					}
+				}
+			}
+
+			else if (choice == 3) manager.displayAddressBooks();
+			else if (choice == 4) manager.searchByCity();
+			else if (choice == 5) manager.searchByState();
+			else if (choice == 6) manager.countByCity();
+			else if (choice == 7) manager.countByState();
+			else if (choice == 8) break;
+		}
 	
 	}
 
