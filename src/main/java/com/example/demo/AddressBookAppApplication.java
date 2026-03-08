@@ -7,6 +7,7 @@ import java.util.Scanner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import com.Repository.AddressBookRepository;
 import com.Service.AddressBook;
 import com.Service.AddressBookManager;
 import com.model.Contact;
@@ -18,10 +19,9 @@ public class AddressBookAppApplication {
 		SpringApplication.run(AddressBookAppApplication.class, args);
 		
 		SpringApplication.run(AddressBookAppApplication.class, args);
-		System.out.println("Welcome to Address Book Program");
 		Scanner sc = new Scanner(System.in);
 		AddressBookManager manager = new AddressBookManager();
-
+		AddressBookRepository addressBookRepository = new AddressBookRepository();
 		while (true) {
 			System.out.println("1 Create Address Book");
 			System.out.println("2 Use Address Book");
@@ -54,8 +54,18 @@ public class AddressBookAppApplication {
 					System.out.println("8 Sort By zip");
 					System.out.println("9 Write Contacts To File");
 					System.out.println("10 Read Contacts From File");
-					System.out.println("11 Exit");
-
+					System.out.println("11 Write Contacts To CSV");
+					System.out.println("12 Read Contacts To CSV");
+					System.out.println("13 Write Contacts To JSON");
+					System.out.println("14 Read Contacts From JSON");
+					System.out.println("15 Add Contact To Database");
+					System.out.println("16 Retrieve from Database");
+					System.out.println("17 Update contact");
+					System.out.println("18 Retrieve contact added in a particular period");
+					System.out.println("19 Count Contacts by City");
+					System.out.println("20 Count Contacts by State");
+					System.out.println("21 Exit");
+					
 					int option = sc.nextInt();
 					sc.nextLine();
 
@@ -104,13 +114,16 @@ public class AddressBookAppApplication {
 
 					else if (option == 10) {
 					    book.readFromFile();
-					}else if (option == 11) {
+					}
+
+					else if (option == 11) {
 					    book.writeToCSV();
 					}
 
 					else if (option == 12) {
 					    book.readFromCSV();
 					}
+
 					else if (option == 13) {
 					    book.writeToJSON();
 					}
@@ -118,12 +131,98 @@ public class AddressBookAppApplication {
 					else if (option == 14) {
 					    book.readFromJSON();
 					}
-
+					
 					else if (option == 15) {
-					    break;
+						System.out.println("Enter First Name:");
+			            String firstName = sc.nextLine();
+
+			            System.out.println("Enter Last Name:");
+			            String lastName = sc.nextLine();
+
+			            System.out.println("Enter Address:");
+			            String address = sc.nextLine();
+
+			            System.out.println("Enter City:");
+			            String city = sc.nextLine();
+
+			            System.out.println("Enter State:");
+			            String state = sc.nextLine();
+
+			            System.out.println("Enter Zip:");
+			            String zip = sc.nextLine();
+
+			            System.out.println("Enter Phone Number:");
+			            String phone = sc.nextLine();
+
+			            System.out.println("Enter Email:");
+			            String email = sc.nextLine();
+			            
+						addressBookRepository.addContact(firstName, lastName, address, city, state, zip, phone, email);
+					}
+					
+					else if (option == 16) {
+						addressBookRepository.retrieveContacts();
+					}
+					
+					else if (option == 17) {
+						System.out.print("Enter first name of contact to update : ");
+						String firstName = sc.nextLine();
+						
+						System.out.println("Enter new Last Name:");
+			            String lastName = sc.nextLine();
+
+			            System.out.println("Enter new Address:");
+			            String address = sc.nextLine();
+
+			            System.out.println("Enter new City:");
+			            String city = sc.nextLine();
+
+			            System.out.println("Enter new State:");
+			            String state = sc.nextLine();
+
+			            System.out.println("Enter new Zip:");
+			            String zip = sc.nextLine();
+
+			            System.out.println("Enter new Phone Number:");
+			            String phone = sc.nextLine();
+
+			            System.out.println("Enter new Email:");
+			            String email = sc.nextLine();
+			            
+						addressBookRepository.updateContactByFirstName(firstName, lastName, address, city, state, zip, phone, email);
+					}
+					
+					else if (option == 18) {
+						System.out.print("Enter start date(YYYY-MM-DD) : ");
+						String startDate = sc.nextLine();
+						
+						System.out.print("Enter end date(YYYY-MM-DD) : ");
+						String endDate = sc.nextLine();
+						
+						addressBookRepository.retrieveContactsByDateRange(startDate, endDate);
+					}
+					
+					else if(option == 19) {
+					    System.out.print("Enter city : ");
+					    String city = sc.nextLine();
+					    
+					    int count = addressBookRepository.countContactsByCity(city);
+
+					    System.out.println("Total contacts in city: " + count);
 					}
 
-					
+					else if(option == 20) {
+					    System.out.print("Enter state: ");
+					    String state = sc.nextLine();
+					    
+					    int count = addressBookRepository.countContactsByState(state);
+
+					    System.out.println("Total contacts in state: " + count);
+					}
+
+					else if (option == 21) {
+					    break;
+					}
 				}
 			}
 
@@ -134,6 +233,7 @@ public class AddressBookAppApplication {
 			else if (choice == 7) manager.countByState();
 			else if (choice == 8) break;
 		}
+		
 	
 	}
 
