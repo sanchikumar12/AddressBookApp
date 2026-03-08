@@ -111,10 +111,19 @@ public class AddressBookAppApplication {
 					else if (option == 12) {
 					    book.readFromCSV();
 					}
-
-					else if (option == 11) {
-						break;
+					else if (option == 13) {
+					    book.writeToJSON();
 					}
+
+					else if (option == 14) {
+					    book.readFromJSON();
+					}
+
+					else if (option == 15) {
+					    break;
+					}
+
+					
 				}
 			}
 
