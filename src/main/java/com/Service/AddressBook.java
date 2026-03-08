@@ -4,12 +4,16 @@ package com.Service;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-import com.example.demo.*;
+
 import com.model.Contact;
+
+
+
 public class AddressBook {
     ArrayList<Contact> contactList = new ArrayList<>();
-    public void addContact(){
-        Scanner sc = new Scanner(System.in);
+    Scanner sc = new Scanner(System.in);
+
+    public void addContact() {
         System.out.println("Enter First Name:");
         String firstName = sc.nextLine();
 
@@ -33,57 +37,62 @@ public class AddressBook {
 
         System.out.println("Enter Email:");
         String email = sc.nextLine();
-        Contact contact = new Contact(firstName,lastName,address,city,state,zip,phone,email);
+
+        Contact contact = new Contact(firstName, lastName, address, city, state, zip, phone, email);
+
         contactList.add(contact);
+
         System.out.println("Contact added successfully!");
-
-
     }
-    public void editContact(){
-        System.out.println("Enter the name to edit name : ");
-        Scanner sc = new Scanner(System.in);
+
+    public void editContact() {
+        System.out.println("Enter the First Name of the contact to edit:");
         String name = sc.nextLine();
-        for(Contact c : contactList){
-            if(c.getFirstName().equalsIgnoreCase(name)){
+
+        for (Contact contact : contactList) {
+            if (contact.getFirstName().equalsIgnoreCase(name)) {
+
                 System.out.println("Enter new Address:");
-                c.setAddress(sc.nextLine());
+                contact.setAddress(sc.nextLine());
 
                 System.out.println("Enter new City:");
-                c.setCity(sc.nextLine());
+                contact.setCity(sc.nextLine());
 
                 System.out.println("Enter new State:");
-                c.setState(sc.nextLine());
+                contact.setState(sc.nextLine());
 
                 System.out.println("Enter new Zip:");
-                c.setZip(sc.nextLine());
+                contact.setZip(sc.nextLine());
 
                 System.out.println("Enter new Phone Number:");
-                c.setPhoneNumber(sc.nextLine());
+                contact.setPhoneNumber(sc.nextLine());
 
                 System.out.println("Enter new Email:");
-                c.setEmail(sc.nextLine());
+                contact.setEmail(sc.nextLine());
 
                 System.out.println("Contact updated successfully!");
                 return;
             }
-            System.out.println("Contact not available");
         }
+        System.out.println("Contact not found.");
     }
-    public void deleteContact(){
+
+    public void deleteContact() {
         System.out.println("Enter the First Name of the contact to delete:");
-        Scanner sc = new Scanner(System.in);
         String name = sc.nextLine();
-        for(int i = 0 ; i< contactList.size() ; i++){
-            if(contactList.get(i).getFirstName().equalsIgnoreCase(name)){
+
+        for (int i = 0; i < contactList.size(); i++) {
+
+            if (contactList.get(i).getFirstName().equalsIgnoreCase(name)) {
                 contactList.remove(i);
                 System.out.println("Contact deleted successfully!");
                 return;
-
             }
-            System.out.println("Contact not found!");
         }
+
+        System.out.println("Contact not found.");
     }
-    
+
     public void displayContacts() {
         if (contactList.isEmpty()) {
             System.out.println("No contacts available.");
